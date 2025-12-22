@@ -1,0 +1,17 @@
+{
+  "name": "rest_api_node_ts_server",
+  "version": "1.0.0",
+  "description": "REST API's con Express y Typescript",
+  "keywords": [
+    "Express JS",
+    "REST API",
+    "Typescript"
+  ],
+  "license": "ISC",
+  "author": "Dilan Méndez @dilandev",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
