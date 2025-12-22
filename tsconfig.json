@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+        "outDir": "./dist", //define donde va guradar la compilacion
+        "rootDir": "./src", //define que archivos va compilar
+        "lib": ["ESNext"], //version de js
+        "strict": false, //modo stricto que no permite ningún any
+        "sourceMap": true,
+        "esModuleInterop": true,
+        "declaration": true
+    },
+    "include": ["src/**/*.ts"]
+}
