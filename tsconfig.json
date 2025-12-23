@@ -3,6 +3,9 @@
         "outDir": "./dist", //define donde va guradar la compilacion
         "rootDir": "./src", //define que archivos va compilar
         "lib": ["ESNext"], //version de js
+        "target": "esnext",
+        "moduleResolution": "nodenext",
+        "module": "nodenext",
         "strict": false, //modo stricto que no permite ningún any
         "sourceMap": true,
         "esModuleInterop": true,
