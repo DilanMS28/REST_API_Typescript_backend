@@ -1,4 +1,5 @@
 import express from "express";
+import colors from "colors";
 import router from "./router";
 import db from "./config/db";
 
@@ -7,10 +8,10 @@ async function connectDB(){
     try {
         await db.authenticate();//autenticar a la bd
         db.sync()
-        console.log("Conexión exitosa a la base de datos")
+        console.log(colors.blue("Conexión exitosa a la base de datos"));
     } catch (error) {
-        console.log(error);
-        console.log("Hubo un error al conectar a la BD");
+        // console.log(error);
+        console.log(colors.red.white("Hubo un error al conectar a la BD"));
     }
 }
 connectDB();
