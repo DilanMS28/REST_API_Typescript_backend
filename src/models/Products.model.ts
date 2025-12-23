@@ -1,4 +1,4 @@
-import { Column, DataType, Model, Table } from "sequelize-typescript";
+import { Column, DataType, Default, Model, Table } from "sequelize-typescript";
 
 @Table({tableName: "products"})
 class Product extends Model {
@@ -8,6 +8,7 @@ class Product extends Model {
     @Column({type:DataType.FLOAT(6, 2)})
     price: number
 
+    @Default(true)//asigna un valor por defecto
     @Column({type:DataType.BOOLEAN()})
     availability: boolean
 }
