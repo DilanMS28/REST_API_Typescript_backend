@@ -1,12 +1,19 @@
 import {Router} from "express";
-import { body } from "express-validator";
-import { createProduct, getProducts } from "./handlers/products";
+import { body, param } from "express-validator";
+import { createProduct, getProductById, getProducts } from "./handlers/products";
 import { handleInputErrors } from "./middleware";
 
 const router = Router();
 
 //Routing
 router.get("/", getProducts)
+
+//routing dinámico (parámetro)
+router.get("/:id",
+    param("id").isInt().withMessage("ID no válido"),
+    handleInputErrors, //uso del middleware para procesar los errores de validacion
+    getProductById
+)
 
 
 router.post("/", 
