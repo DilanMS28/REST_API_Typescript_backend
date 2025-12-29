@@ -1,3 +1,6 @@
+#ignorar la configacion del editor
+.vscode/
+
 # Dependencias
 node_modules/
 vendor/
