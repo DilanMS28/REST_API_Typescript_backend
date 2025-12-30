@@ -32,6 +32,8 @@ router.post("/",
 
 router.put("/:id", 
     //validacion de body
+    param("id").isInt().withMessage("ID no válido"),
+
     body("name")
         .notEmpty().withMessage("El nombre de Producto no puede ir vacío"),
 
@@ -46,7 +48,11 @@ router.put("/:id",
     updateProduct
 );
 
-router.patch("/:id", updateAvailability);
+router.patch("/:id", 
+    param("id").isInt().withMessage("ID no válido"),
+    handleInputErrors,
+    updateAvailability
+);
 
 router.delete("/", (req, res) => {
     res.json("Desde delete")
