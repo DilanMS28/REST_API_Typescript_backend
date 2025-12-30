@@ -24,4 +24,8 @@ server.use(express.json());
 
 server.use("/api/products", router);
 
+server.get("/api", (req, res) => {
+    res.send({msg: "API is working properly"});
+})
+
 export default server;
