@@ -77,3 +77,22 @@ export const updateAvailability = async(req: Request, res: Response) => {
         console.log(error);
     }
 }
+
+export const deleteProduct = async(req: Request, res: Response) => {
+    try {
+        //validar que el producto exista
+        const {id} = req.params;
+        const product = await Product.findByPk(id);
+
+        if(!product){
+            return res.status(404).json({error: "Producto no encontrado"});
+        }
+
+        //eliminar el producto
+        await product.destroy(); //elimina el producto de la base de datos
+        res.json({data: "Producto eliminado correctamente"});
+        
+    } catch (error) {
+        console.log(error);
+    }
+}

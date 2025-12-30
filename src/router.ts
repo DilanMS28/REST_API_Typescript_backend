@@ -1,6 +1,6 @@
 import {Router} from "express";
 import { body, param } from "express-validator";
-import { createProduct, getProductById, getProducts, updateAvailability, updateProduct } from "./handlers/products";
+import { createProduct, deleteProduct, getProductById, getProducts, updateAvailability, updateProduct } from "./handlers/products";
 import { handleInputErrors } from "./middleware";
 
 const router = Router();
@@ -54,8 +54,10 @@ router.patch("/:id",
     updateAvailability
 );
 
-router.delete("/", (req, res) => {
-    res.json("Desde delete")
-})
+router.delete("/:id", 
+    param("id").isInt().withMessage("ID no válido"),
+    handleInputErrors,
+    deleteProduct
+)
 
 export default router;
