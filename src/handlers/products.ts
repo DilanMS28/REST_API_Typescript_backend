@@ -34,3 +34,24 @@ export const createProduct = async (req: Request, res: Response) => {
     console.log(error);
   }
 };
+
+export const updateProduct = async(req: Request, res: Response) => {
+    try {
+
+        //validar que el producto exista
+        const {id } = req.params;
+        const product = await Product.findByPk(id);
+
+        if(!product){
+            return res.status(404).json({error: "Producto no encontrado"});
+        }
+
+        //actualizar el producto
+        await product.update(req.body);//actualiza el producto con los datos del body
+        await product.save();//guarda los cambios en la base de datos
+        res.json({data: product});
+
+    } catch (error) {
+        console.log(error);
+    }
+}
