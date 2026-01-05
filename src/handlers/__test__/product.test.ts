@@ -58,3 +58,23 @@ describe("POST /api/products", () => {
     expect(response.body).not.toHaveProperty("errors");
   });
 });
+
+describe("GET /api/products", () => {
+  it("should check if api/products endpoint exists", async () => {
+    const response = await request(server).get("/api/products");
+    expect(response.status).not.toBe(404);
+  })
+
+
+  it("GET a JSON response with products", async () => {
+      const response = await request(server).get("/api/products");
+      expect(response.status).toBe(200);
+      expect(response.headers["content-type"]).toMatch(/json/);
+      expect(response.body.data).toHaveLength(1);
+
+      //respuestas no esperadas
+      expect(response.body).not.toHaveProperty("errors");
+      expect(response.status).not.toBe(404);
+
+  })
+})
