@@ -4,7 +4,7 @@ import router from "./router";
 import db from "./config/db";
 
 //conectar a base de datos 
-async function connectDB(){
+export async function connectDB(){
     try {
         await db.authenticate();//autenticar a la bd
         db.sync()

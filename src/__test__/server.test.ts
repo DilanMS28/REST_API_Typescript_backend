@@ -1,5 +1,6 @@
 import request from "supertest";
-import server from "../server";
+import server, {connectDB} from "../server";
+import db from "../config/db";
 
 // //agrupar pruebas agrupadas o relacionadas
 // describe("Server Tests", () => {
@@ -19,5 +20,19 @@ describe("GET /api", () => {
 
         expect(res.status).not.toBe(404);
         expect(res.body.msg).not.toBe("Not found");
+    })
+})
+
+jest.mock("../config/db");
+
+describe("Connect to DB", () => {
+    it("Should handle database connection error", async () => {
+        //revisa la funcion authenticate del objeto db
+        jest.spyOn(db, "authenticate").mockRejectedValueOnce(new Error("Hubo un error al conectar a la BD"))
+        const consoleSpy = jest.spyOn(console, "log")
+
+        await connectDB();
+
+        expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining("Hubo un error al conectar a la BD"));
     })
 })
