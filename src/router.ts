@@ -4,6 +4,31 @@ import { createProduct, deleteProduct, getProductById, getProducts, updateAvaila
 import { handleInputErrors } from "./middleware";
 
 const router = Router();
+/**
+ * @swagger
+ * components:
+ *      schemas:
+ *          Product:
+ *             type: object
+ *             properties:
+    *              id:
+    *                type: integer
+    *                description: The Product ID
+    *                example: 1
+    *              name:
+    *                type: string
+    *                description: The Product Name
+    *                example: Monitor Curso de 29 pulgadas
+    *              price:
+    *                type: number
+    *                description: The Product Price
+    *                example: 300
+    *              availability:
+    *                type: boolean
+    *                description: The Product Availability
+    *                example: True
+    * 
+ */
 
 //Routing
 router.get("/", getProducts)
