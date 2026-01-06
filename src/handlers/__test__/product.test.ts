@@ -175,3 +175,37 @@ describe("PUT /api/products/:id", () => {
   });
 
 });
+
+describe("DELETE /api/products/:id", () => {
+  it("Should check a valid ID in the url endpoint", async() => {
+    const response = await request(server).delete("/api/products/not-valid-id");
+
+    expect(response.status).toBe(400);
+    expect(response.body).toHaveProperty("errors");
+    expect(response.body.errors).toHaveLength(1);
+    expect(response.body.errors[0].msg).toBe("ID no válido");
+  })
+
+  it("Should return a 404 response for a non-existing product", async() => {
+    const response = await request(server).delete("/api/products/9999");
+
+    expect(response.status).toBe(404);
+    expect(response.body).toHaveProperty("error");
+    expect(response.body.error).toBe("Producto no encontrado");
+
+    expect(response.status).not.toBe(200);
+    expect(response.body).not.toHaveProperty("data");
+  })
+
+  it("Should delete an product", async() => {
+    const response = await request(server).delete("/api/products/1");
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveProperty("data");
+    expect(response.body.data).toBe("Producto eliminado correctamente");
+
+    expect(response.status).not.toBe(400);
+    expect(response.status).not.toBe(404);
+    expect(response.body).not.toHaveProperty("errors");
+  })
+});
