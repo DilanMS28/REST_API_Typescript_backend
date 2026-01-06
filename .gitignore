@@ -12,6 +12,7 @@ build/
 dist/
 *.tmp
 *.log
+coverage/
 
 # Configuración local
 .env
