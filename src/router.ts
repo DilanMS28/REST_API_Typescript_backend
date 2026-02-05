@@ -87,7 +87,34 @@ router.get("/:id",
     getProductById
 )
 
-
+/**
+ * @swagger
+ * /api/products:
+ *  post:
+ *   summary: Create a new product
+ *   tags:
+ *     - Products
+ *   description: Return a new record in the database
+ *   requestBody:
+ *      required: true
+ *      content:
+ *          application/json:
+ *              schema:
+ *                  type: object
+ *                  properties:
+ *                     name:
+ *                      type: string
+ *                      example: Monitor Curso de 29 pulgadas
+ *                     price:
+ *                      type: number
+ *                      example: 450
+ *   responses:
+ *     201:
+ *      description: Product created successfully
+ *     400:
+ *      description: Bad request - Invalid input data
+ *
+ */
 router.post("/", 
 
     //validacion de body
