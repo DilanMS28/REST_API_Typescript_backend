@@ -1,6 +1,13 @@
-import {Router} from "express";
+import { Router } from "express";
 import { body, param } from "express-validator";
-import { createProduct, deleteProduct, getProductById, getProducts, updateAvailability, updateProduct } from "./handlers/products";
+import {
+  createProduct,
+  deleteProduct,
+  getProductById,
+  getProducts,
+  updateAvailability,
+  updateProduct,
+} from "./handlers/products";
 import { handleInputErrors } from "./middleware";
 
 const router = Router();
@@ -11,23 +18,23 @@ const router = Router();
  *          Product:
  *             type: object
  *             properties:
-    *              id:
-    *                type: integer
-    *                description: The Product ID
-    *                example: 1
-    *              name:
-    *                type: string
-    *                description: The Product Name
-    *                example: Monitor Curso de 29 pulgadas
-    *              price:
-    *                type: number
-    *                description: The Product Price
-    *                example: 300
-    *              availability:
-    *                type: boolean
-    *                description: The Product Availability
-    *                example: True
-    * 
+ *              id:
+ *                type: integer
+ *                description: The Product ID
+ *                example: 1
+ *              name:
+ *                type: string
+ *                description: The Product Name
+ *                example: Monitor Curso de 29 pulgadas
+ *              price:
+ *                type: number
+ *                description: The Product Price
+ *                example: 300
+ *              availability:
+ *                type: boolean
+ *                description: The Product Availability
+ *                example: True
+ *
  */
 
 //Routing
@@ -48,9 +55,9 @@ const router = Router();
  *                   type: array
  *                   items:
  *                      $ref: '#/components/schemas/Product'
- * 
+ *
  */
-router.get("/", getProducts)
+router.get("/", getProducts);
 
 //routing dinámico (parámetro)
 /**
@@ -58,7 +65,7 @@ router.get("/", getProducts)
  * /api/products/{id}:
  *  get:
  *     summary: Get a product by ID
- *     tags: 
+ *     tags:
  *        - Products
  *     descripttion: Return a product based on its unique ID
  *     parameters:
@@ -70,22 +77,23 @@ router.get("/", getProducts)
  *          type: integer
  *     responses:
  *        200:
-*          description: Successfull response
-*          content: 
-*              application/json:
-*                  schema:
-*                      $ref: '#/components/schemas/Product'
-*        404:
-*          description: Product not found
-*        400:
-*          description: Bad request - Invalid ID
- *     
+ *          description: Successfull response
+ *          content:
+ *              application/json:
+ *                  schema:
+ *                      $ref: '#/components/schemas/Product'
+ *        404:
+ *          description: Product not found
+ *        400:
+ *          description: Bad request - Invalid ID
+ *
  */
-router.get("/:id",
-    param("id").isInt().withMessage("ID no válido"),
-    handleInputErrors, //uso del middleware para procesar los errores de validacion
-    getProductById
-)
+router.get(
+  "/:id",
+  param("id").isInt().withMessage("ID no válido"),
+  handleInputErrors, //uso del middleware para procesar los errores de validacion
+  getProductById,
+);
 
 /**
  * @swagger
@@ -115,48 +123,104 @@ router.get("/:id",
  *      description: Bad request - Invalid input data
  *
  */
-router.post("/", 
+router.post(
+  "/",
 
-    //validacion de body
-    body("name")
-        .notEmpty().withMessage("El nombre de Producto no puede ir vacío"),
+  //validacion de body
+  body("name")
+    .notEmpty()
+    .withMessage("El nombre de Producto no puede ir vacío"),
 
-    body("price")
-        .isNumeric().withMessage("Valor no válido")
-        .notEmpty().withMessage("El precio de Producto no puede ir vacío")
-        .custom(value => value > 0).withMessage("Precio negativo o no válido"), //permite hacer validaciones personalizadas
-    handleInputErrors,
-    createProduct
-)
-
-router.put("/:id", 
-    //validacion de body
-    param("id").isInt().withMessage("ID no válido"),
-
-    body("name")
-        .notEmpty().withMessage("El nombre de Producto no puede ir vacío"),
-
-    body("price")
-        .isNumeric().withMessage("Valor no válido")
-        .notEmpty().withMessage("El precio de Producto no puede ir vacío")
-        .custom(value => value > 0).withMessage("Precio negativo o no válido"), //permite hacer validaciones personalizadas
-    
-        body("availability")
-        .isBoolean().withMessage("Valor no válido para disponibilidad"),
-    handleInputErrors,
-    updateProduct
+  body("price")
+    .isNumeric()
+    .withMessage("Valor no válido")
+    .notEmpty()
+    .withMessage("El precio de Producto no puede ir vacío")
+    .custom((value) => value > 0)
+    .withMessage("Precio negativo o no válido"), //permite hacer validaciones personalizadas
+  handleInputErrors,
+  createProduct,
 );
 
-router.patch("/:id", 
-    param("id").isInt().withMessage("ID no válido"),
-    handleInputErrors,
-    updateAvailability
+/**
+ * @swagger
+ * /api/products/{id}:
+ *  put:
+ *    summary: Update a product with user input
+ *    tags:
+ *      - Products
+ *    description: Return the updated product
+ *    parameters:
+ *      - in: path
+ *        name: id
+ *        description: The ID of the product to retreive
+ *        required: true
+ *        schema:
+ *           type: integer
+ *    requestBody:
+ *      required: true
+ *      content:
+ *          application/json:
+ *              schema:
+ *                  type: object
+ *                  properties:
+ *                      name:
+ *                          type: string
+ *                          example: Monitor Curso de 29 pulgadas
+ *                      price:
+ *                          type: number
+ *                          example: 300
+ *                      availability:
+ *                          type: boolean
+ *                          example: true
+ *    responses:
+ *      200:
+ *          description: Successfull response
+ *          content:
+ *              application/json:
+ *                 schema:
+ *                      $ref: '#/components/schemas/Product'
+ *      400:
+ *          description: Bad request - Invalid ID or Invalid input data
+ *      404:
+ *          description: Product not found
+ */
+router.put(
+  "/:id",
+  //validacion de body
+  param("id").isInt().withMessage("ID no válido"),
+
+  body("name")
+    .notEmpty()
+    .withMessage("El nombre de Producto no puede ir vacío"),
+
+  body("price")
+    .isNumeric()
+    .withMessage("Valor no válido")
+    .notEmpty()
+    .withMessage("El precio de Producto no puede ir vacío")
+    .custom((value) => value > 0)
+    .withMessage("Precio negativo o no válido"), //permite hacer validaciones personalizadas
+
+  body("availability")
+    .isBoolean()
+    .withMessage("Valor no válido para disponibilidad"),
+  handleInputErrors,
+  updateProduct,
 );
 
-router.delete("/:id", 
-    param("id").isInt().withMessage("ID no válido"),
-    handleInputErrors,
-    deleteProduct
-)
+router.patch(
+  "/:id",
+  param("id").isInt().withMessage("ID no válido"),
+  handleInputErrors,
+  updateAvailability,
+);
+
+router.delete(
+  "/:id",
+  param("id").isInt().withMessage("ID no válido"),
+  handleInputErrors,
+  deleteProduct,
+);
 
 export default router;
