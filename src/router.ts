@@ -209,6 +209,34 @@ router.put(
   updateProduct,
 );
 
+/**
+ * @swagger
+ * /api/products/{id}:
+ *  patch:
+ *    summary: Update Product availability
+ *    tags:
+ *      - Products
+ *    description: Returns the updated availability
+ *    parameters:
+ *      - in: path
+ *        name: id
+ *        description: The ID of the product to retreive
+ *        required: true
+ *        schema:
+ *          type: integer
+ *    responses:
+ *      200:
+ *          description: Successfull response
+ *          content:
+ *              application/json:
+ *                 schema:
+ *                      $ref: '#/components/schemas/Product'
+ *      400:
+ *          description: Bad request - Invalid ID
+ *      404:
+ *          description: Product not found
+ */
+
 router.patch(
   "/:id",
   param("id").isInt().withMessage("ID no válido"),
