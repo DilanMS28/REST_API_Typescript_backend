@@ -22,8 +22,8 @@ const swaggerSpec = swaggerJSDoc(options);
 const swaggerUiOptions: SwaggerUiOptions = {
     customCss: `
         .topbar-wrapper .link{
-            content: url("https://lh3.googleusercontent.com/ogw/AF2bZyhbYGth75ZllxX_fvUdc4c7ULHVHVdsnJMcsgV93bNLNg=s32-c-mo");
-            height: 48px;
+            content: url("https://lh3.googleusercontent.com/a/ACg8ocLsFF8kQnmSPezjEXQXI_gUpVHl8AKj_ulR6ucVSnJwnLIQj5Q=s400-c");
+            height: 80px;
             width: auto;
         }
     `,
