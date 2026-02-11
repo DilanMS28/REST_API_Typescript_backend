@@ -1,5 +1,6 @@
 import express from "express";
 import colors from "colors";
+import cors, {CorsOptions} from "cors";
 import swaggerUi from "swagger-ui-express";
 import swaggerSpec, {swaggerUiOptions} from "./config/swagger";
 import router from "./router";
@@ -20,6 +21,21 @@ connectDB();
 
 //Instancia de express
 const server = express();
+
+//permitir solicitudes/conexiones del cliente
+const corsOptions: CorsOptions = {
+    //origin: es quien está haciendo las peticiones
+    origin: function(origin, callback){
+        if(origin === process.env.FRONTEND_URL){
+            // console.log("solicitu permitida desde: " + origin);
+            callback(null, true);
+        }else {
+            // console.log("solicitu denegada desde: " + origin);
+            callback(new Error("Error de Cors"), false)
+        }
+    }
+}
+server.use(cors(corsOptions));
 
 //Leer datos de formularios
 server.use(express.json());
