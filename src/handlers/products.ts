@@ -3,7 +3,9 @@ import Product from "../models/Products.model";
 
 export const getProducts = async (req: Request, res: Response) => {
     try {
-        const products = await Product.findAll();//retorna todos los productos
+        const products = await Product.findAll({
+            order: [["id","DESC"]]
+        });//retorna todos los productos
         res.json({data: products});
     } catch (error) {
         console.log(error);
