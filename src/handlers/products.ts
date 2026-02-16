@@ -14,7 +14,8 @@ export const getProducts = async (req: Request, res: Response) => {
 
 export const getProductById = async (req: Request, res: Response) => {
     try {
-        const {id} = req.params
+        // const {id} = req.params
+        const id = req.params.id as string
         const product = await Product.findByPk(id);//retorna el producto con el id especificado
 
         //validar si el producto existe
