@@ -42,7 +42,7 @@ export const updateProduct = async(req: Request, res: Response) => {
     try {
 
         //validar que el producto exista
-        const {id } = req.params;
+        const id = req.params.id as string;
         const product = await Product.findByPk(id);
 
         if(!product){
@@ -63,7 +63,7 @@ export const updateAvailability = async(req: Request, res: Response) => {
     try {
 
         //validar que el producto exista
-        const {id } = req.params;
+        const id = req.params.id as string;
         const product = await Product.findByPk(id);
 
         if(!product){
@@ -84,7 +84,7 @@ export const updateAvailability = async(req: Request, res: Response) => {
 export const deleteProduct = async(req: Request, res: Response) => {
     try {
         //validar que el producto exista
-        const {id} = req.params;
+        const id = req.params.id as string;
         const product = await Product.findByPk(id);
 
         if(!product){
